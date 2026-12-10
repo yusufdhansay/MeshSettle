@@ -1,4 +1,5 @@
 const express = require('express')
+const accountRouter = require('./routes/account.routes')
 
 const app = express()
 
@@ -8,4 +9,5 @@ app.get('/health', (req, res) => {
     res.json({ status: 'ok', service: 'MeshSettle' })
 })
 
+app.use('/api/accounts', accountRouter)
 module.exports = app
